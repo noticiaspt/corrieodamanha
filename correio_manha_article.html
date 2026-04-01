@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #fff; color: #111; }
+  .cm-page { max-width: 860px; margin: 0 auto; background: #fff; }
+  .cm-header { background: #e30613; }
+  .cm-header-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .cm-logo { font-family: 'Merriweather', serif; font-size: 28px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+  .cm-logo span { font-size: 11px; font-weight: 400; display: block; letter-spacing: 1px; text-transform: uppercase; opacity: 0.85; }
+  .cm-header-btns { display: flex; gap: 6px; }
+  .cm-btn { background: #fff; color: #e30613; border: none; padding: 5px 14px; font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .cm-btn.outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); }
+  .cm-nav { background: #e30613; padding: 0 16px; display: flex; gap: 20px; overflow-x: auto; }
+  .cm-nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px; font-weight: 600; padding: 8px 0; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 2px solid transparent; }
+  .cm-nav a.active { color: #fff; border-bottom: 2px solid #fff; }
+  .cm-ticker { background: #1a1a1a; color: #fff; padding: 5px 16px; font-size: 11px; display: flex; gap: 24px; overflow: hidden; }
+  .cm-ticker-item { white-space: nowrap; opacity: 0.85; }
+  .cm-ticker-item strong { color: #e30613; margin-right: 6px; }
+  .cm-breadcrumb { font-size: 11px; color: #666; padding: 8px 16px; border-bottom: 1px solid #eee; display: flex; gap: 6px; align-items: center; }
+  .cm-breadcrumb a { color: #e30613; text-decoration: none; }
+  .cm-section-tag { display: inline-block; background: #e30613; color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; margin: 12px 16px 0; }
+  .cm-article { padding: 8px 16px 0; }
+  .cm-headline { font-family: 'Merriweather', serif; font-size: 26px; font-weight: 900; line-height: 1.2; color: #111; margin: 8px 0 10px; }
+  .cm-subheadline { font-size: 14px; line-height: 1.5; color: #333; margin-bottom: 10px; font-weight: 400; }
+  .cm-meta { font-size: 11px; color: #999; padding: 8px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cm-meta .author { color: #e30613; font-weight: 600; }
+  .cm-img-wrapper { width: 100%; margin-bottom: 6px; overflow: hidden; height: 260px; background: #ddd; }
+  .cm-img-wrapper img { width: 100%; height: 260px; object-fit: cover; object-position: center 50%; display: block; }
+  .cm-img-caption { font-size: 11px; color: #777; padding: 4px 0; border-bottom: 1px solid #eee; margin-bottom: 12px; }
+  .cm-img-caption strong { color: #555; }
+  .cm-body p { font-size: 14px; line-height: 1.65; color: #222; margin-bottom: 14px; }
+  .cm-body p.lead { font-size: 15px; font-weight: 600; color: #111; }
+  .cm-body blockquote { border-left: 3px solid #e30613; padding: 6px 12px; margin: 16px 0; background: #fafafa; }
+  .cm-body blockquote p { font-style: italic; color: #333; margin: 0; font-size: 14px; }
+  .cm-related { border-top: 2px solid #e30613; margin-top: 20px; padding-top: 10px; }
+  .cm-related-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #e30613; margin-bottom: 8px; }
+  .cm-related-items { display: flex; flex-direction: column; gap: 8px; }
+  .cm-related-item { font-size: 12px; color: #222; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid #eee; cursor: pointer; }
+  .cm-ads-sidebar { background: #f5f5f5; border: 1px solid #ddd; padding: 10px; text-align: center; font-size: 10px; color: #aaa; margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+  .cm-layout { display: grid; grid-template-columns: 1fr 200px; gap: 16px; padding: 0 16px 20px; }
+  .cm-badge-breaking { display: inline-block; background: #e30613; color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; margin-right: 6px; vertical-align: middle; }
+  .cm-reactions { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin: 12px 0; }
+  .cm-reaction { font-size: 11px; color: #777; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .cm-footer-bar { background: #1a1a1a; color: rgba(255,255,255,0.5); font-size: 10px; text-align: center; padding: 8px; margin-top: 8px; }
+</style>
+</head><body>
+<div class="cm-page">
+
+  <div class="cm-header">
+    <div class="cm-header-top">
+      <div class="cm-logo">
+        CORREIO DA MANHÃ
+        <span>o jornal mais lido de portugal</span>
+      </div>
+      <div class="cm-header-btns">
+        <button class="cm-btn outline">Entrar</button>
+        <button class="cm-btn">Assinar</button>
+      </div>
+    </div>
+    <div class="cm-nav">
+      <a href="#">Exclusivos</a>
+      <a href="#">Portugal</a>
+      <a href="#">Política</a>
+      <a href="#" class="active">Sociedade</a>
+      <a href="#">Mundo</a>
+      <a href="#">Economia</a>
+      <a href="#">Desporto</a>
+      <a href="#">Mais ▾</a>
+    </div>
+  </div>
+
+  <div class="cm-ticker">
+    <div class="cm-ticker-item"><strong>DESTAQUE</strong> Família diz que crime foi "premeditado"</div>
+    <div class="cm-ticker-item"><strong>POLÍTICA</strong> Trump admite saída dos EUA da NATO</div>
+    <div class="cm-ticker-item"><strong>JUSTIÇA</strong> Investigação por eutanásia prossegue</div>
+  </div>
+
+  <div class="cm-breadcrumb">
+    <a href="#">Início</a> › <a href="#">Sociedade</a> › <span>Casal de brasileiros de Lordelo queixa-se de racismo do vizinho</span>
+  </div>
+
+  <div style="padding: 0 16px;">
+    <div class="cm-section-tag">Sociedade</div>
+  </div>
+
+  <div class="cm-layout">
+    <div>
+      <div class="cm-article">
+        <h1 class="cm-headline">
+          <span class="cm-badge-breaking">Exclusivo</span>
+          Casal de brasileiros em Lordelo denuncia vizinho por racismo — e a razão vai surpreendê-lo
+        </h1>
+
+        <p class="cm-subheadline">
+          Carlos e Fernanda, naturais de São Paulo e residentes na localidade de Lordelo, Vale de Cambra, apresentaram queixa-crime contra o vizinho depois de este se referir repetidamente à fachada da sua casa como "horrorosa". O casal garante que os comentários escondem um motivo racial.
+        </p>
+
+        <div class="cm-meta">
+          <span>Por <span class="author">Lusa / CM</span> &nbsp;·&nbsp; 01 de abril de 2026 às 09:14</span>
+          <span>💬 347 comentários</span>
+        </div>
+
+
+
+        <div class="cm-reactions">
+          <span class="cm-reaction">🔊 Ouvir</span>
+          <span class="cm-reaction">↗ Partilhar</span>
+          <span class="cm-reaction">💬 Comentar</span>
+          <span class="cm-reaction">🔖 Guardar</span>
+        </div>
+
+        <div class="cm-body">
+          <p class="lead">O caso que divide Lordelo. Carlos Magalhães, 41 anos, e a mulher Fernanda, 38, vivem há sete anos numa moradia da Rua das Acácias, na localidade de Lordelo, pertencente ao município de Vale de Cambra. A casa — revestida de azulejos portugueses tradicionais com motivos florais — tornou-se o epicentro de um conflito de vizinhança que foi parar ao Ministério Público.</p>
+
+          <p>Tudo começou, segundo o casal, quando o vizinho do lado, Armindo F., reformado de 68 anos, começou a fazer comentários sobre a estética da fachada. "Ele dizia que a casa parecia uma casa de brasileiro, que ficava mal no bairro, que os portugueses não têm este gosto", contou Carlos ao CM. "Mas azulejos são portugueses! Somos nós que estamos a manter a tradição e ele não percebe isso."</p>
+
+          <blockquote>
+            <p>"Ele dizia que a casa parecia uma casa de brasileiro. Mas os azulejos são portugueses! Somos nós que mantemos a tradição."</p>
+          </blockquote>
+
+          <p>A advogada do casal, Dra. Patrícia Nogueira, da comarca de Vale de Cambra, confirmou ao CM que foi apresentada uma queixa por discriminação racial e assédio de vizinhança. "O meu cliente foi alvo de comentários reiterados e humilhantes que associavam a sua nacionalidade a uma suposta falta de bom gosto. Isso configura discriminação", afirmou.</p>
+
+          <p>O vizinho Armindo, contactado pelo CM à porta de casa, reagiu com aparente surpresa. "Eu só disse que os azulejos eram muitos. Toda a gente aqui acha o mesmo. Isso é racismo?", questionou, antes de fechar a porta. A mulher de Armindo, que pediu para não ser identificada, acrescentou ainda: "Ele gosta muito do Brasil, até tem uma camisola do Flamengo."</p>
+
+          <p>O processo está em fase de inquérito. Fonte do Ministério Público confirmou a receção da queixa mas recusou prestar mais informações. A GNR de Vale de Cambra deslocou-se ao local em fevereiro para "mediar o conflito", sem resultado aparente.</p>
+
+          <p>Curiosamente, a câmara municipal de Vale de Cambra já classificou fachadas de azulejo semelhantes como "património estético local" num documento de 2019. O casal pretende usar esse argumento em tribunal. "Se os azulejos são património, atacar a nossa casa é atacar Portugal", concluiu Fernanda, entre risos.</p>
+
+          <p style="font-size:12px; color:#999; margin-top:16px;">* Este artigo foi publicado a 1 de abril. Coincidências com o calendário são, claro, puramente acidentais.</p>
+        </div>
+
+        <div class="cm-related">
+          <div class="cm-related-title">Leia também</div>
+          <div class="cm-related-items">
+            <div class="cm-related-item">Autocarros com tarifa única na Região de Aveiro a partir desta quarta-feira</div>
+            <div class="cm-related-item">Vale de Cambra quer candidatar azulejos ao estatuto de património municipal</div>
+            <div class="cm-related-item">Conflitos de vizinhança aumentam 34% no distrito de Aveiro em 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cm-ads-sidebar" style="height:180px;">pub</div>
+      <div class="cm-ads-sidebar" style="height:280px; margin-top:8px;">pub</div>
+    </div>
+  </div>
+
+  <div class="cm-footer-bar">
+    © 2026 Correio da Manhã · Todos os direitos reservados · cmjornal.pt
+  </div>
+
+</div>
+
+<script>
+  // Liste de sources à essayer dans l'ordre
+  const sources = [
+    "https://live.staticflickr.com/43/92072997_80a5c22d60_o.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4b/Vale_de_Cambra.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Vale_de_Cambra.JPG/1280px-Vale_de_Cambra.JPG"
+  ];
+
+  const wrapper = document.getElementById('imgWrapper');
+  let idx = 0;
+
+  function tryNext() {
+    if (idx >= sources.length) {
+      // fallback SVG inline
+      wrapper.innerHTML = `<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" width="100%" height="260">
+        <defs>
+          <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7db8e8"/><stop offset="100%" stop-color="#c5dff5"/></linearGradient>
+          <pattern id="az" width="28" height="28" patternUnits="userSpaceOnUse">
+            <rect width="28" height="28" fill="#f0ece0"/>
+            <rect x="1" y="1" width="26" height="26" fill="none" stroke="#3a5fa0" stroke-width="0.7"/>
+            <circle cx="14" cy="14" r="3.5" fill="none" stroke="#3a5fa0" stroke-width="0.7"/>
+            <circle cx="14" cy="14" r="1.2" fill="#e07820"/>
+            <circle cx="3.5" cy="3.5" r="1.2" fill="#e07820"/>
+            <circle cx="24.5" cy="3.5" r="1.2" fill="#e07820"/>
+            <circle cx="3.5" cy="24.5" r="1.2" fill="#e07820"/>
+            <circle cx="24.5" cy="24.5" r="1.2" fill="#e07820"/>
+            <line x1="14" y1="10.5" x2="14" y2="7" stroke="#3a5fa0" stroke-width="0.5"/>
+            <line x1="14" y1="17.5" x2="14" y2="21" stroke="#3a5fa0" stroke-width="0.5"/>
+            <line x1="10.5" y1="14" x2="7" y2="14" stroke="#3a5fa0" stroke-width="0.5"/>
+            <line x1="17.5" y1="14" x2="21" y2="14" stroke="#3a5fa0" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="260" fill="url(#s)"/>
+        <ellipse cx="500" cy="180" rx="200" ry="70" fill="#5a8a3c" opacity="0.6"/>
+        <ellipse cx="620" cy="175" rx="140" ry="55" fill="#4a7a2c" opacity="0.5"/>
+        <rect x="30" y="110" width="580" height="150" fill="url(#az)"/>
+        <rect x="20" y="95" width="600" height="22" fill="#c84b2a"/>
+        <rect x="200" y="130" width="85" height="130" fill="#b0b8b0"/>
+        <line x1="215" y1="130" x2="215" y2="260" stroke="#909890" stroke-width="2.5"/>
+        <line x1="230" y1="130" x2="230" y2="260" stroke="#909890" stroke-width="2.5"/>
+        <line x1="245" y1="130" x2="245" y2="260" stroke="#909890" stroke-width="2.5"/>
+        <line x1="260" y1="130" x2="260" y2="260" stroke="#909890" stroke-width="2.5"/>
+        <line x1="275" y1="130" x2="275" y2="260" stroke="#909890" stroke-width="2.5"/>
+        <rect x="370" y="128" width="65" height="55" fill="#e8e4d8"/>
+        <line x1="402" y1="128" x2="402" y2="183" stroke="#ccc" stroke-width="1"/>
+        <rect x="400" y="105" width="72" height="46" fill="#d8d8d4" rx="2"/>
+        <circle cx="436" cy="128" r="16" fill="#b0b0ac" stroke="#a0a09c" stroke-width="1"/>
+        <circle cx="436" cy="128" r="7" fill="#a0a09c"/>
+        <circle cx="436" cy="128" r="2.5" fill="#888"/>
+        <rect x="30" y="128" width="50" height="72" fill="#e8e4d8"/>
+        <line x1="55" y1="128" x2="55" y2="200" stroke="#ccc" stroke-width="1"/>
+        <rect x="560" y="185" width="70" height="35" fill="#909898" rx="10"/>
+        <circle cx="572" cy="218" r="10" fill="#333"/>
+        <circle cx="618" cy="218" r="10" fill="#333"/>
+      </svg>`;
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      img.style.cssText = "width:100%;height:260px;object-fit:cover;object-position:center 50%;display:block;";
+      wrapper.innerHTML = '';
+      wrapper.appendChild(img);
+    };
+    img.onerror = () => { idx++; tryNext(); };
+    img.src = sources[idx++];
+  }
+
+  tryNext();
+</script>
+</body></html>
